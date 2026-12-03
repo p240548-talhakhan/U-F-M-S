@@ -1,0 +1,146 @@
+UFMS test results - generated from this source tree
+Java: openjdk version "21.0.13.1" 2026-11-17
+
+=== LogicTests (services, OOP, SOLID) ===
+PASS  add vehicle: saved, fuel type upper-cased, Active
+PASS  add vehicle: blank department uses overloaded constructor
+PASS  add vehicle: duplicate registration refused
+PASS  add vehicle: empty registration refused
+PASS  add vehicle: empty type refused
+PASS  add vehicle: wrong fuel type refused
+PASS  add vehicle: zero capacity refused
+PASS  add vehicle: negative capacity refused
+PASS  add vehicle: a Driver is not allowed
+PASS  add vehicle: a Fuel Manager is not allowed
+PASS  deactivate vehicle: Inactive vehicle leaves the active list (FR-02)
+PASS  deactivate vehicle: unknown registration
+PASS  submit request: saved as PENDING with number REQ-1001
+PASS  submit: zero quantity refused
+PASS  submit: negative quantity refused
+PASS  submit: odometer lower than last reading refused
+PASS  submit: negative odometer refused
+PASS  submit: empty purpose refused
+PASS  submit: unknown driver ID refused
+PASS  submit: non-driver ID (manager) refused
+PASS  submit: unknown vehicle refused
+PASS  submit: no vehicle selected refused
+PASS  submit: failed attempts did not use up request numbers
+PASS  submit: Inactive driver refused (FR-03)
+PASS  submit: Inactive vehicle refused (FR-02)
+PASS  view status: driver sees only own requests
+PASS  view status: non-driver refused
+PASS  verify: passing request gives no failures
+PASS  verify: 70 L on a 50 L tank fails the tank rule
+PASS  verify: service counted the verifications
+PASS  verify: unknown request number
+PASS  verify: empty request number
+PASS  verify: a Transport Officer cannot verify
+PASS  issue: failed verification blocks issuing
+PASS  issue: blocked request is still PENDING
+PASS  issue: zero quantity refused
+PASS  issue: negative quantity refused
+PASS  issue: more than requested refused
+PASS  issue: transaction TXN-5001 saved and request ISSUED
+PASS  issue: transaction copies vehicle, driver, fuel type, odometer, manager
+PASS  issue: an Issued request cannot be issued twice
+PASS  reject: a request that PASSES verification cannot be rejected
+PASS  reject: empty reason refused
+PASS  reject: status REJECTED with the reason stored
+PASS  reject: a Rejected request cannot be processed again
+PASS  reject: no transaction was created for it
+PASS  verify: Inactive vehicle fails
+PASS  verify: Inactive vehicle AND Inactive driver give two failures
+PASS  records: ALL returns both
+PASS  records: one vehicle
+PASS  records: vehicle + fuel type match
+PASS  records: vehicle + wrong fuel type gives none
+PASS  records: total litres
+PASS  records: unknown vehicle refused
+PASS  records: empty vehicle refused
+PASS  records: bad fuel type refused
+PASS  records: a Driver is not allowed to view records
+PASS  OOP array of parent type holds all children
+PASS  OOP polymorphism: same call, different permitted actions
+PASS  OOP polymorphism: canPerform differs by role
+PASS  OOP overriding + super: Driver.getDetails extends User.getDetails
+PASS  OOP constructor overloading: contact number defaults
+PASS  OOP overloading: Vehicle without department
+PASS  OOP overloaded search methods exist (1 and 2 parameters)
+PASS  OOP abstract class: User cannot be instantiated
+PASS  OOP interface: VerificationRule is an interface
+PASS  OOP composition: FuelRequest has a Vehicle and a Driver
+PASS  OOP encapsulation: fields are private
+PASS  DIP: issuing with a failing TransactionWriter (flow 8a)
+PASS  DIP: request stayed PENDING after the failed save
+PASS  ISP: InMemoryFleetRepository implements VehicleRepository and DriverRepository
+PASS  ISP: InMemoryTransactionRepository implements TransactionReader and TransactionWriter
+PASS  ISP: FuelRecordService works with a reader that has no write methods
+PASS  ISP: TransactionReader declares no save method
+PASS  OCP before: without the new rule the request passes
+PASS  OCP after: LicenseOnFileRule (new class) now fails it, through the old abstraction
+PASS  OCP: other requests still pass the new rule
+PASS  OCP: FinanceOfficer works through User without changes
+PASS  LSP: every User child behaves like a User (no instanceof needed)
+PASS  LSP: every VerificationRule child can replace the interface type
+PASS  SRP: service and repository classes do not depend on Swing
+
+RESULT: 81 passed, 0 failed
+
+=== GuiTests (real Swing GUI under a virtual display, Xvfb) ===
+PASS  GUI starts: window title
+PASS  GUI has 5 screens (tabs)
+PASS  login list has 5 users
+PASS  dashboard lists all 5 users with roles
+PASS  Driver Ahmed: only Dashboard + Fuel Request tabs enabled
+PASS  Fuel Manager: Dashboard, Fuel Issue, Fuel Records enabled
+PASS  Transport Officer: Dashboard, Vehicles, Fuel Records enabled
+PASS  Finance Officer (new subclass): Dashboard + Fuel Records only
+PASS  sample data: 4 vehicles in the Vehicles table
+PASS  empty registration -> error dialog
+PASS  non-numeric capacity -> error dialog
+PASS  negative capacity -> error dialog
+PASS  duplicate registration -> error dialog
+PASS  failed attempts added nothing
+PASS  add vehicle -> success dialog shows details
+PASS  vehicle table refreshed: 5 rows, new vehicle last
+PASS  deactivate without a selected row -> error
+PASS  deactivate an already Inactive vehicle -> error
+PASS  request form lists only Active vehicles (4 of 5)
+PASS  My requests shows Ahmed's 2 sample requests
+PASS  non-numeric quantity -> error dialog
+PASS  empty quantity -> error dialog
+PASS  zero quantity -> error dialog
+PASS  decimal odometer -> error dialog
+PASS  empty purpose -> error dialog
+PASS  odometer lower than last reading -> error dialog
+PASS  submit request -> success dialog with REQ-1005 and PENDING
+PASS  My requests table gained the new row (PENDING)
+PASS  Fuel Issue shows 3 Pending requests
+PASS  verify without a request number -> error
+PASS  invalid request number -> error
+PASS  clicking a pending row fills the request number
+PASS  issue more than requested -> error
+PASS  issue zero -> error
+PASS  issue non-numeric quantity -> error
+PASS  issue empty quantity -> error
+PASS  verify REQ-1005 -> PASSED dialog
+PASS  issue fuel -> success dialog with TXN-5003
+PASS  issued request left the pending list
+PASS  issue again with no request number -> error
+PASS  issue a request that fails verification -> blocked
+PASS  verify REQ-1004 -> FAILED warning
+PASS  reject without reason -> error
+PASS  reject -> success dialog
+PASS  rejected request left the pending list
+PASS  reject a request that PASSES verification -> error
+PASS  records: 3 transactions after issuing (2 sample + 1 new)
+PASS  records: summary line shows total litres
+PASS  records: search ISB-5678 + PETROL -> 1 record
+PASS  records: search LEA-1234 + PETROL -> 0 records
+PASS  records: unknown vehicle -> error dialog
+PASS  records: empty vehicle -> error dialog
+PASS  driver Bilal sees the rejection reason of his REJECTED request
+PASS  Finance Officer can view records (3 rows)
+PASS  dashboard summary updated
+
+GUI RESULT: 55 passed, 0 failed

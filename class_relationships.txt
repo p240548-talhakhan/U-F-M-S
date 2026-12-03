@@ -1,0 +1,86 @@
+assoc        DashboardPanel             -> FleetService               fleetService
+assoc        DashboardPanel             -> FuelRecordService          recordService
+assoc        DashboardPanel             -> FuelRequestService         requestService
+implements   DashboardPanel             -> Refreshable                
+assoc        DashboardPanel             -> User                       currentUser
+assoc        DashboardPanel             -> User                       users
+implements   DashboardPanel             -> UserAware                  
+extends      Driver                     -> User                       
+implements   DriverActiveRule           -> VerificationRule           
+extends      FinanceOfficer             -> User                       
+assoc        FleetService               -> DriverRepository           driverRepository
+create       FleetService               -> Vehicle                    
+assoc        FleetService               -> VehicleRepository          vehicleRepository
+assoc        FuelIssuePanel             -> FuelIssueService           issueService
+assoc        FuelIssuePanel             -> FuelManager                manager
+assoc        FuelIssuePanel             -> FuelRequestService         requestService
+implements   FuelIssuePanel             -> Refreshable                
+create       FuelIssueService           -> FuelTransaction            
+assoc        FuelIssueService           -> RequestRepository          requestRepository
+assoc        FuelIssueService           -> TransactionWriter          transactionWriter
+assoc        FuelIssueService           -> VerificationService        verificationService
+extends      FuelManager                -> User                       
+assoc        FuelRecordService          -> TransactionReader          transactionReader
+assoc        FuelRecordService          -> VehicleRepository          vehicleRepository
+assoc        FuelRecordsPanel           -> FuelRecordService          recordService
+implements   FuelRecordsPanel           -> Refreshable                
+assoc        FuelRecordsPanel           -> User                       currentUser
+implements   FuelRecordsPanel           -> UserAware                  
+assoc        FuelRequest                -> Driver                     driver
+assoc        FuelRequest                -> Vehicle                    vehicle
+assoc        FuelRequestPanel           -> FleetService               fleetService
+assoc        FuelRequestPanel           -> FuelRequestService         requestService
+implements   FuelRequestPanel           -> Refreshable                
+assoc        FuelRequestPanel           -> User                       currentUser
+implements   FuelRequestPanel           -> UserAware                  
+assoc        FuelRequestPanel           -> Vehicle                    activeVehicles
+assoc        FuelRequestService         -> DriverRepository           driverRepository
+create       FuelRequestService         -> FuelRequest                
+assoc        FuelRequestService         -> RequestRepository          requestRepository
+assoc        FuelRequestService         -> VehicleRepository          vehicleRepository
+assoc        FuelTransaction            -> Driver                     driver
+assoc        FuelTransaction            -> FuelManager                issuedBy
+assoc        FuelTransaction            -> FuelRequest                request
+assoc        FuelTransaction            -> Vehicle                    vehicle
+assoc        InMemoryFleetRepository    -> Driver                     drivers
+implements   InMemoryFleetRepository    -> DriverRepository           
+assoc        InMemoryFleetRepository    -> Vehicle                    vehicles
+implements   InMemoryFleetRepository    -> VehicleRepository          
+assoc        InMemoryRequestRepository  -> FuelRequest                requests
+implements   InMemoryRequestRepository  -> RequestRepository          
+assoc        InMemoryTransactionRepository -> FuelTransaction            transactions
+implements   InMemoryTransactionRepository -> TransactionReader          
+implements   InMemoryTransactionRepository -> TransactionWriter          
+implements   LicenseOnFileRule          -> VerificationRule           
+create       Main                       -> DriverActiveRule           
+create       Main                       -> FinanceOfficer             
+create       Main                       -> FleetService               
+create       Main                       -> FuelIssueService           
+create       Main                       -> FuelManager                
+create       Main                       -> FuelRecordService          
+create       Main                       -> FuelRequestService         
+create       Main                       -> InMemoryFleetRepository    
+create       Main                       -> InMemoryRequestRepository  
+create       Main                       -> InMemoryTransactionRepository 
+create       Main                       -> LicenseOnFileRule          
+create       Main                       -> MainFrame                  
+create       Main                       -> TankCapacityRule           
+create       Main                       -> TransportOfficer           
+create       Main                       -> VehicleActiveRule          
+create       Main                       -> VerificationService        
+composition  MainFrame                  -> DashboardPanel             dashboardPanel
+composition  MainFrame                  -> FuelIssuePanel             issuePanel
+composition  MainFrame                  -> FuelRecordsPanel           recordsPanel
+composition  MainFrame                  -> FuelRequestPanel           requestPanel
+assoc        MainFrame                  -> User                       users
+composition  MainFrame                  -> VehiclePanel               vehiclePanel
+create       SampleData                 -> Driver                     
+create       SampleData                 -> Vehicle                    
+implements   TankCapacityRule           -> VerificationRule           
+extends      TransportOfficer           -> User                       
+implements   VehicleActiveRule          -> VerificationRule           
+assoc        VehiclePanel               -> FleetService               fleetService
+implements   VehiclePanel               -> Refreshable                
+assoc        VehiclePanel               -> User                       currentUser
+implements   VehiclePanel               -> UserAware                  
+assoc        VerificationService        -> VerificationRule           rules
